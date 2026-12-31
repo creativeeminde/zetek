@@ -1,0 +1,447 @@
+        /* ============================================================
+           MOBILE RESPONSIVE OVERRIDES
+           Targets: phones (≤480px) and small tablets (≤768px)
+           ============================================================ */
+
+        /* ---------- GLOBAL ---------- */
+        * { -webkit-tap-highlight-color: transparent; }
+
+        /* Prevent horizontal overflow on all pages */
+        html, body { overflow-x: hidden; max-width: 100vw; }
+
+        /* Minimum touch target size for all interactive elements */
+        button, a, select, input[type="range"] { touch-action: manipulation; }
+
+        /* ---------- HEADER / NAV ---------- */
+        @media (max-width: 640px) {
+            header {
+                padding: 10px 12px;
+            }
+            header .grid {
+                grid-template-columns: auto 1fr auto;
+                gap: 8px;
+            }
+            /* Nav pill: smaller padding, scroll horizontally */
+            header nav {
+                padding: 6px;
+                gap: 2px;
+                max-width: calc(100vw - 110px); /* room for logo + action btns */
+                overflow-x: auto;
+            }
+            header nav .nav-item {
+                padding: 7px 10px;
+                font-size: 11px;
+                white-space: nowrap;
+            }
+        }
+
+        /* ---------- MODELS VIEW ---------- */
+        @media (max-width: 768px) {
+            /* Filter bar: stack vertically */
+            #modelsView .flex.flex-col.md\\:flex-row {
+                flex-direction: column;
+                gap: 12px;
+            }
+            /* Body balance sliders in filter bar — hide on very small screens */
+            #modelsView .flex.items-center.gap-1\\.5 input[type="range"] {
+                width: 48px;
+            }
+        }
+        @media (max-width: 480px) {
+            #modelsView {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+            #modelsView h2.text-3xl { font-size: 1.5rem; }
+            /* Alphabet bar: smaller letters */
+            #modelsAlphabetBar button { min-width: 20px; font-size: 10px; padding: 2px 3px; }
+            /* 2-col grid on phones */
+            #modelsGrid { grid-template-columns: repeat(2, 1fr) !important; gap: 2px; }
+        }
+
+        /* ---------- RUNWAY VIEW ---------- */
+        @media (max-width: 768px) {
+            #runwayView .flex.flex-col.lg\\:flex-row {
+                flex-direction: column;
+            }
+            /* Main carousel area takes 55% of screen height */
+            #runwayView > div > div:first-child {
+                height: 55vh !important;
+            }
+            /* Side panel takes remaining 45% */
+            #runwayView > div > div:last-child {
+                height: 45vh !important;
+                width: 100% !important;
+            }
+            /* Runway alphabet bar */
+            #runwayAlphabetBar {
+                top: 2px;
+                font-size: 10px;
+                max-width: 92vw;
+            }
+            /* Mode buttons */
+            #runwayView .absolute.top-20 {
+                top: 48px;
+                left: 8px;
+            }
+            /* Nav arrows: smaller on mobile */
+            #runwayView button[onclick*="prevRunway"],
+            #runwayView button[onclick*="nextRunway"] {
+                padding: 10px;
+                left: 8px;
+            }
+            #runwayView button[onclick*="nextRunway"] {
+                right: 8px;
+                left: auto;
+            }
+            /* Side panel grid: 2-col on mobile */
+            #runwaySidePanel { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .runway-item { width: auto !important; max-width: 88vw; }
+        }
+
+        /* ---------- CLOSE-UP VIEW ---------- */
+        @media (max-width: 1024px) {
+            #closeUpView {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+        }
+        @media (max-width: 768px) {
+            /* Right column (info panels): add comfortable padding */
+            #closeUpView > div > div:nth-child(3) {
+                padding: 16px !important;
+            }
+            /* Clips grid: 2 cols */
+            #closeUpClipsGrid { grid-template-columns: repeat(2, 1fr) !important; }
+            /* Assets grid: 3 cols is fine but tighten gap */
+            #closeUpAssetsGrid { gap: 6px; }
+        }
+        @media (max-width: 480px) {
+            /* Clips & assets: 2-col */
+            #closeUpClipsGrid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; }
+            #closeUpAssetsGrid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+            /* Section headings */
+            #closeUpView h2 { font-size: 14px; }
+            /* Avatar column hidden on phone (already hidden lg:flex but reinforce) */
+            #closeUpAvatarColumn { display: none !important; }
+            /* Quick tag thumbnails: scrollable row */
+            #quickTagThumbnails { gap: 8px; padding: 8px 12px; }
+        }
+
+        /* ---------- CLIPS (ONLYCLIPS) VIEW ---------- */
+        @media (max-width: 768px) {
+            #clipsSidebar {
+                height: auto !important;
+                max-height: 120px;
+                overflow: hidden;
+            }
+            #clipsSidebarInner {
+                height: 100%;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+            #ytClipsGrid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 12px !important;
+                padding: 12px;
+            }
+            #clipsView .sticky.top-0.z-20 {
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 10px 12px;
+            }
+            /* Compact the Clip Tags block on mobile */
+            #clipsSidebarInner > div:first-child {
+                padding: 6px 8px !important;
+                min-width: 130px !important;
+            }
+            #clipsSidebarInner > div:first-child h3 {
+                font-size: 10px !important;
+                margin-bottom: 4px !important;
+            }
+            #clipTagFilterSelect {
+                font-size: 11px !important;
+                padding-top: 4px !important;
+                padding-bottom: 4px !important;
+                border-radius: 8px !important;
+            }
+            /* Compact the Categories block on mobile */
+            #clipsSidebarInner > div:nth-child(2) {
+                min-width: 150px !important;
+            }
+            #clipsSidebarInner > div:nth-child(2) .p-4 {
+                padding: 6px 8px !important;
+            }
+            #clipsSidebarInner > div:nth-child(2) h3 {
+                font-size: 10px !important;
+            }
+            /* Compact the category button pills */
+            #categorySidebarNav {
+                padding: 3px 4px !important;
+                gap: 3px !important;
+            }
+            #categorySidebarNav button {
+                font-size: 10px !important;
+                padding: 3px 8px !important;
+                min-height: unset !important;
+                border-radius: 999px !important;
+            }
+            /* Compact the add-category button */
+            #clipsSidebarInner > div:nth-child(2) .p-4 button {
+                width: 22px !important;
+                height: 22px !important;
+            }
+            #clipsSidebarInner > div:nth-child(2) .p-4 button svg {
+                width: 10px !important;
+                height: 10px !important;
+            }
+        }
+        @media (max-width: 480px) {
+            /* Change 2: Two-column grid on phones instead of single column */
+            #ytClipsGrid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                padding: 8px !important;
+            }
+            /* Scale down clip card info text for two-column layout */
+            #ytClipsGrid [data-clip-id] h4 {
+                font-size: 11px !important;
+                line-height: 1.3 !important;
+            }
+            #ytClipsGrid [data-clip-id] .flex.gap-3.px-1 {
+                gap: 6px !important;
+                padding-left: 2px !important;
+                padding-right: 2px !important;
+            }
+            /* Hide avatar image in 2-col layout to save space */
+            #ytClipsGrid [data-clip-id] img.rounded-full,
+            #ytClipsGrid [data-clip-id] .w-9.h-9.rounded-full {
+                display: none !important;
+            }
+            /* View count / date text */
+            #ytClipsGrid [data-clip-id] .text-xs.text-slate-500 {
+                font-size: 10px !important;
+            }
+            /* Model name label */
+            #ytClipsGrid [data-clip-id] span.text-xs.font-medium {
+                font-size: 10px !important;
+            }
+            #heroTabRow { flex-wrap: wrap; gap: 4px; border-radius: 12px; }
+            #heroTabRow button { font-size: 10px; padding: 6px 8px; }
+            #clipsModelCarouselContainer { padding: 12px 12px 8px; }
+        }
+
+        /* ---------- ASSETS VIEW ---------- */
+        @media (max-width: 480px) {
+            #assetsView { padding-left: 10px; padding-right: 10px; }
+            #globalAssetsGrid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px;
+            }
+        }
+
+        /* ---------- INFINITE VIEW ---------- */
+        @media (max-width: 640px) {
+            /* Move controls to bottom-left so they don't crowd right side */
+            #infiniteView > div:nth-child(1) {
+                top: 70px;
+                right: 8px;
+                padding: 6px 12px;
+                gap: 8px;
+            }
+            #infiniteView > div:nth-child(2) {
+                bottom: 16px;
+                right: 12px;
+            }
+            #infiniteView > div:nth-child(2) button {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
+
+        /* ---------- MOAN HEAT STAR BADGE ---------- */
+        .moan-heat-star-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 30;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            line-height: 1;
+            box-shadow: 0 2px 8px rgba(245,158,11,0.55), 0 0 0 2px rgba(255,255,255,0.25);
+            animation: moanStarPulse 2.4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes moanStarPulse {
+            0%, 100% { box-shadow: 0 2px 8px rgba(245,158,11,0.55), 0 0 0 2px rgba(255,255,255,0.25); }
+            50%       { box-shadow: 0 2px 14px rgba(245,158,11,0.85), 0 0 0 3px rgba(255,255,255,0.4); }
+        }
+        /* ---------- WAVES VIEW ---------- */
+        @media (max-width: 480px) {
+            #wavesView { padding-left: 10px; padding-right: 10px; }
+            #wavesGrid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 12px;
+            }
+        }
+
+        /* ---------- MODALS ---------- */
+        @media (max-width: 640px) {
+            /* All modals: full-width, slide up from bottom */
+            .modal > div {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                border-radius: 24px 24px 0 0 !important;
+                max-height: 92vh;
+                overflow-y: auto;
+            }
+            .modal {
+                align-items: flex-end !important;
+                padding: 0 !important;
+            }
+            /* YT Player modal: fullscreen */
+            #ytPlayerModal > div {
+                border-radius: 0 !important;
+                max-height: 100vh;
+                height: 100vh;
+            }
+            /* Leaderboard bar in player: single column */
+            #playerLeaderboardBar {
+                grid-template-columns: 1fr !important;
+            }
+            /* Upload form: tighten */
+            #ytUploadForm { padding: 16px; }
+            /* 2-col grid in upload modal */
+            #ytUploadForm .grid.grid-cols-2 {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* ---------- TOAST ---------- */
+        @media (max-width: 480px) {
+            #successToast {
+                left: 12px !important;
+                right: 12px !important;
+                bottom: 20px !important;
+                max-width: none !important;
+                text-align: center;
+            }
+        }
+
+        /* ---------- ALL-ASSETS / ALL-CLIPS sub-views ---------- */
+        @media (max-width: 480px) {
+            #allAssetsView, #allClipsView {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+            #allAssetsView h2, #allClipsView h2 { font-size: 1.25rem; }
+        }
+
+        /* ---------- YT PLAYER MODAL ---------- */
+        @media (max-width: 768px) {
+            #ytPlayerModal .flex.gap-6 {
+                flex-direction: column;
+                gap: 0;
+            }
+            /* Video embed area */
+            #ytPlayerModal #playerIframe {
+                border-radius: 0;
+            }
+            /* Info panel */
+            #ytPlayerModal .flex-1.flex.flex-col {
+                padding: 12px 16px 16px;
+                max-height: none;
+            }
+        }
+
+        /* ---------- CLOSE-UP MOBILE CAROUSEL ---------- */
+        @media (max-width: 1024px) {
+            #mobileCarouselContainer { display: block !important; }
+        }
+
+        /* ---------- LEADERBOARD 3-COL → 1-COL on phones ---------- */
+        @media (max-width: 640px) {
+            #playerLeaderboardBar {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* ---------- UTILITY: larger tap targets on mobile ---------- */
+        @media (max-width: 640px) {
+            .nav-item { min-height: 36px; }
+            button[onclick], a[onclick] { min-height: 36px; }
+        }
+
+        /* Add Media: scroll the form, not the whole dialog; keep actions accessible. */
+@media (max-width: 640px) {
+  #addMediaModal > div { max-height: 92dvh !important; overflow: hidden !important; }
+  #addMediaForm { overflow-y: auto !important; min-height: 0 !important; }
+}
+/* ── MOBILE: sidebar scrolls naturally with page (phone screens only) ── */
+        @media (max-width: 767px) {
+            /* Let the outer clipsView grow to fit content and scroll normally */
+            #clipsView {
+                height: auto !important;
+                min-height: calc(100dvh) !important;
+                overflow: visible !important;
+                overflow-x: hidden !important;
+                flex-direction: column !important;
+            }
+
+            /* Sidebar is a static (non-fixed) horizontal strip on mobile */
+            #clipsSidebar {
+                position: static !important;
+                z-index: auto !important;
+                flex-shrink: 0 !important;
+            }
+
+            /* Main scroll area fills remaining height but uses normal block flow */
+            #clipsMainScroll {
+                flex: 1 1 auto !important;
+                overflow: visible !important;
+                overflow-x: hidden !important;
+                min-height: 0 !important;
+            }
+
+            /* The search/upload bar inside main — remove sticky so it scrolls away too */
+            #clipsMainScroll .sticky.top-0.z-20 {
+                position: static !important;
+            }
+        }
+
+        @media (min-width: 768px) {
+            #clipsView { flex-direction: row !important; }
+            #clipsSidebar {
+                width: 256px !important;
+                height: 100% !important;
+                max-height: none !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                border-bottom: none !important;
+                border-right: 1px solid !important;
+            }
+            #clipsSidebarInner {
+                flex-direction: column !important;
+                overflow-x: hidden !important;
+                height: auto !important;
+            }
+            #categorySidebarNav, #clipsWebsitesNav, #playlistsSidebarNav {
+                flex-direction: column !important;
+            }
+        }
+
+        /* ---------- YT CLIPS GRID: force 2-col on phones too (480px+ already handled above) ---------- */
+        @media (min-width: 480px) and (max-width: 768px) {
+            #ytClipsGrid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+

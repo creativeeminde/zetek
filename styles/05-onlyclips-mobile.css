@@ -1,0 +1,571 @@
+        /* ============================================================
+           MOBILE ONLYCLIPS FIX — YouTube-style layout for phones
+           All rules scoped to ≤767px so desktop is NEVER affected
+           ============================================================ */
+
+        /* ── FIX 1: YT Player Modal — full-screen on mobile, proper stacking ── */
+        @media (max-width: 767px) {
+            #ytPlayerModal {
+                align-items: flex-start !important;
+                justify-content: flex-start !important;
+                padding: 0 !important;
+                overflow-y: auto !important;
+                -webkit-overflow-scrolling: touch;
+            }
+            #ytPlayerModal > .w-full {
+                max-width: 100% !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 100%;
+                padding-top: 0 !important;
+                padding-bottom: 60px;
+                gap: 0 !important;
+                flex-direction: column !important;
+            }
+            #ytPlayerModal .w-full.flex-shrink-0[style*="aspect-ratio"],
+            #ytPlayerModal .w-full.flex-shrink-0[style*="aspect-ratio"] > div {
+                border-radius: 0 !important;
+            }
+            #ytPlayerModal > button[onclick="closeYTPlayer()"] {
+                top: 8px !important;
+                right: 8px !important;
+                z-index: 9999 !important;
+                background: rgba(0,0,0,0.6) !important;
+                backdrop-filter: blur(8px);
+                min-width: 44px;
+                min-height: 44px;
+            }
+            #ytPlayerModal .flex-1.flex.flex-col.min-w-0 {
+                overflow-y: visible !important;
+                padding: 12px 14px 0;
+            }
+            #ytPlayerModal .w-full.lg\:w-\[420px\],
+            #ytPlayerModal .w-full.lg\:w-\[480px\] {
+                width: 100% !important;
+                height: auto !important;
+                padding: 0 14px 24px;
+                flex-shrink: 0;
+            }
+            #ytPlayerModal #ytPlayerSidebarGrid {
+                overflow-y: visible !important;
+                padding-right: 0 !important;
+            }
+            #ytPlayerVideo {
+                width: 100% !important;
+                aspect-ratio: 16/9 !important;
+                min-height: 200px;
+                object-fit: contain;
+            }
+            #ytPlayerVideoTitle {
+                font-size: 1rem !important;
+                margin-top: 12px !important;
+                margin-bottom: 8px !important;
+            }
+            #ytPlayerModelLink {
+                gap: 10px !important;
+            }
+            #ytPlayerAvatar,
+            #ytPlayerModelLink img.rounded-\[1\.2rem\] {
+                width: 42px !important;
+                height: 42px !important;
+            }
+            #ytPlayerEditBtn span.hidden.sm\:inline {
+                display: none !important;
+            }
+            #playerLeaderboardBar {
+                grid-template-columns: 1fr !important;
+                gap: 10px !important;
+                margin-top: 16px !important;
+            }
+            #ytPlayerSidebarGrid .flex.gap-4 {
+                gap: 10px !important;
+            }
+            #ytPlayerSidebarGrid .w-40,
+            #ytPlayerSidebarGrid .sm\:w-44 {
+                width: 120px !important;
+                min-width: 120px !important;
+            }
+        }
+
+        /* ── FIX 2: Clip grid cards — 2-Column Grid on Mobile ── */
+        @media (max-width: 767px) {
+            /* Force TWO columns on phones instead of 1 */
+            #ytClipsGrid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                padding: 8px 12px !important; 
+            }
+            
+            /* Each card: vertical stack inside its column */
+            #ytClipsGrid > div[data-clip-id] {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 4px !important;
+                border-bottom: none !important; 
+                padding-bottom: 8px !important;
+                margin-bottom: 0 !important;
+            }
+            
+            /* Thumbnail: retain aspect ratio but fit column */
+            #ytClipsGrid > div[data-clip-id] > div.relative.w-full.aspect-video {
+                border-radius: 8px !important; 
+                margin-left: 0 !important; 
+                margin-right: 0 !important;
+                width: 100% !important;
+            }
+            
+            /* Meta row below thumbnail */
+            #ytClipsGrid > div[data-clip-id] > .flex.gap-3.px-1 {
+                padding: 4px 2px 0 !important;
+                gap: 6px !important; 
+            }
+            
+            /* Avatar: shrink significantly for 2-column scale */
+            #ytClipsGrid > div[data-clip-id] img.rounded-full.w-9 {
+                width: 24px !important;
+                height: 24px !important;
+                flex-shrink: 0;
+            }
+            
+            /* Title: smaller, truncated to 2 lines */
+            #ytClipsGrid > div[data-clip-id] h4 {
+                font-size: 0.75rem !important; 
+                line-height: 1.25 !important;
+                font-weight: 600 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2; 
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            
+            /* View count / Date: smaller text */
+            #ytClipsGrid > div[data-clip-id] p.text-sm {
+                font-size: 0.65rem !important; 
+                line-height: 1.1 !important;
+                margin-top: 2px !important;
+            }
+            
+            /* Video thumbnail styling */
+            #ytClipsGrid video {
+                object-fit: cover !important;
+                background: #111 !important;
+                border-radius: 8px !important;
+            }
+            
+            /* Make the whole thumbnail area a bigger tap target */
+            #ytClipsGrid > div[data-clip-id] > div.relative {
+                min-height: 0 !important;
+                cursor: pointer !important;
+            }
+            
+            /* Duration badge: scale down and reposition */
+            #ytClipsGrid .absolute.bottom-2.right-2 {
+                z-index: 10 !important;
+                opacity: 1 !important;
+                bottom: 4px !important;
+                right: 4px !important;
+                padding: 2px 4px !important;
+                font-size: 0.65rem !important;
+            }
+            
+            /* Edit/Bookmark buttons: scale down */
+            #ytClipsGrid button.opacity-0.group-hover\:opacity-100 {
+                opacity: 1 !important;
+                width: 28px !important;
+                height: 28px !important;
+                top: 4px !important;
+                right: 4px !important;
+            }
+            #ytClipsGrid button.opacity-0.group-hover\:opacity-100 svg {
+                width: 14px !important;
+                height: 14px !important;
+            }
+            
+            #clipsMainScroll > .p-4.sm\:p-6 {
+                padding: 0 !important;
+            }
+        }
+
+        /* ── FIX 3: Video thumbnail visibility on iOS/Android ── */
+        #ytClipsGrid video {
+            background: #1a1a2e;
+        }
+        @media (max-width: 767px) {
+            #ytClipsGrid .aspect-video {
+                background: #111827 !important;
+            }
+        }
+
+        /* ── FIX 4: Search bar + upload button row on mobile ── */
+        @media (max-width: 767px) {
+            .sticky.top-0.z-20.bg-white\/95 {
+                padding: 8px 14px !important;
+                gap: 8px !important;
+            }
+            #ytClipSearch {
+                font-size: 15px !important; 
+                min-height: 42px;
+            }
+            button[onclick="openYTUploadModal()"] {
+                padding: 0 14px !important;
+                height: 42px !important;
+                font-size: 12px !important;
+                gap: 4px !important;
+                flex-shrink: 0;
+                min-height: 42px;
+            }
+            button[onclick="openYTUploadModal()"] svg {
+                display: none !important; 
+            }
+        }
+
+        /* ── FIX 5: Site filter bar & model carousel on mobile ── */
+        @media (max-width: 767px) {
+            #clipsSiteFilterBar .flex {
+                gap: 8px !important;
+                padding: 2px 0 !important;
+            }
+            #clipsModelCarouselContainer {
+                padding: 14px 14px 10px !important;
+            }
+            #clipsModelCarousel {
+                gap: 16px !important;
+            }
+            #clipsModelCarousel img {
+                width: 56px !important;
+                height: 56px !important;
+            }
+        }
+
+        /* ── FIX 6: Hero section mobile carousel ── */
+        @media (max-width: 767px) {
+            #clipsHeroSection {
+                padding: 12px 0 8px !important;
+            }
+            #clipsHeroSection .flex.items-center.justify-between {
+                padding: 0 14px !important;
+            }
+            #heroCarouselMobile {
+                padding: 0 14px 4px !important;
+                gap: 10px !important;
+            }
+            .hero-mobile-item {
+                width: 76vw !important;
+                max-width: 300px !important;
+                height: 188px !important;
+                border-radius: 14px !important;
+                overflow: hidden !important;
+                flex-shrink: 0;
+            }
+            #heroTabRow button {
+                font-size: 10px !important;
+                padding: 5px 8px !important;
+            }
+        }
+
+        /* ── FIX 7: Sidebar on mobile — compact horizontal strip ── */
+        @media (max-width: 767px) {
+            #clipsSidebar {
+                max-height: 85px !important; 
+                overflow: hidden !important;
+                border-bottom: 1px solid rgba(0,0,0,0.08) !important;
+            }
+            .dark #clipsSidebar {
+                border-bottom-color: rgba(255,255,255,0.08) !important;
+            }
+            #clipsSidebarInner {
+                display: flex !important;
+                flex-direction: row !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                height: 100% !important;
+                align-items: stretch !important;
+            }
+            #clipsSidebarInner > div {
+                flex-shrink: 0 !important;
+                min-width: 130px !important;
+                border-right: 1px solid rgba(0,0,0,0.07) !important;
+                border-bottom: none !important;
+                padding: 6px 10px !important; 
+            }
+            .dark #clipsSidebarInner > div {
+                border-right-color: rgba(255,255,255,0.07) !important;
+            }
+            #clipsSidebarInner h3 {
+                font-size: 12px !important;
+                margin-bottom: 4px !important;
+            }
+            #clipTagFilterSelect {
+                padding: 4px 8px !important;
+                font-size: 11px !important;
+                height: 28px !important;
+            }
+            #categorySidebarNav,
+            #playlistsSidebarNav {
+                flex-direction: row !important;
+                overflow-x: auto !important;
+                gap: 4px !important;
+                padding: 0 !important; 
+                flex-wrap: nowrap !important;
+            }
+        }
+
+        /* ── FIX 8: Touch-friendly tap targets on all clip interactions ── */
+        @media (max-width: 767px) {
+            #ytClipsGrid > div[data-clip-id] > div.relative.w-full.aspect-video {
+                touch-action: manipulation !important;
+            }
+            #ytClipsGrid video {
+                pointer-events: none !important;
+            }
+            #ytClipsGrid > div[data-clip-id] > div.relative.w-full.aspect-video::after {
+                content: '' !important;
+                position: absolute !important;
+                inset: 0 !important;
+                z-index: 5 !important;
+                cursor: pointer !important;
+            }
+        }
+
+        /* ── FIX 9: Prevent iOS font size inflation ── */
+        @media (max-width: 767px) {
+            #clipsView input, #clipsView select, #clipsView textarea {
+                font-size: 16px !important;
+            }
+        }
+
+        /* ── FIX 10: clipsMainScroll height on mobile ── */
+        /* overflow-y intentionally NOT set here — natural page scroll is used instead */
+        /* NOTE: display is NOT forced here — it must stay under JS control so that
+           hide/show tab switching works correctly on mobile. */
+        @media (max-width: 767px) {
+            #clipsView {
+                flex-direction: column !important;
+            }
+            #clipsMainScroll {
+                flex: 1 1 auto !important;
+                min-height: 0 !important;
+                overflow-y: visible !important;
+                -webkit-overflow-scrolling: auto;
+            }
+        }
+
+        /* ══════════════════════════════════════════════════════════
+           ONLYCLIPS MOBILE — COMPREHENSIVE FIXES
+           ══════════════════════════════════════════════════════════ */
+
+        /* ── FIX M1: Hero section — collapse to carousel only, shrink height ── */
+        @media (max-width: 767px) {
+            #heroGridDesktop { display: none !important; }
+            #heroCarouselMobile {
+                display: flex !important;
+                padding: 0 12px 4px !important;
+                gap: 8px !important;
+            }
+            .hero-mobile-item {
+                width: 66vw !important;
+                max-width: 250px !important;
+                height: 148px !important;
+                border-radius: 12px !important;
+                overflow: hidden !important;
+                flex-shrink: 0 !important;
+            }
+            #clipsHeroSection {
+                padding: 8px 0 2px !important;
+            }
+            #clipsHeroSection > div:first-child {
+                padding: 0 12px !important;
+                margin-bottom: 6px !important;
+            }
+            #heroTabRow {
+                padding: 3px !important;
+                gap: 2px !important;
+            }
+            #heroTabRow button {
+                font-size: 9px !important;
+                padding: 4px 7px !important;
+            }
+        }
+
+        /* ── FIX M2: Model carousel — compact ── */
+        @media (max-width: 767px) {
+            #clipsModelCarouselContainer {
+                padding: 8px 12px 6px !important;
+                border-bottom: 1px solid rgba(0,0,0,0.07);
+            }
+            .dark #clipsModelCarouselContainer {
+                border-bottom-color: rgba(255,255,255,0.07);
+            }
+            #clipsModelCarouselContainer .flex.items-center.justify-between {
+                margin-bottom: 6px !important;
+            }
+            #clipsModelCarouselContainer h3 {
+                font-size: 11px !important;
+            }
+            #clipsModelCarousel .flex.flex-col.items-center img,
+            #clipsModelCarousel img.rounded-full,
+            #clipsModelCarousel img.rounded-\[1\.2rem\] {
+                width: 46px !important;
+                height: 46px !important;
+            }
+            #clipsModelCarousel .text-xs,
+            #clipsModelCarousel span.font-bold {
+                font-size: 9px !important;
+            }
+            #clipsModelCarousel {
+                gap: 14px !important;
+                padding-bottom: 4px !important;
+            }
+        }
+
+        /* ── FIX M3: Sticky search bar — tighter ── */
+        @media (max-width: 767px) {
+            #clipsMainScroll .sticky.top-0.z-20 {
+                padding: 6px 12px !important;
+                gap: 6px !important;
+            }
+            #ytClipSearch {
+                font-size: 16px !important; 
+                padding-top: 7px !important;
+                padding-bottom: 7px !important;
+            }
+            button[onclick="openYTUploadModal()"] {
+                padding: 0 10px !important;
+                height: 36px !important;
+                font-size: 11px !important;
+                gap: 3px !important;
+                flex-shrink: 0 !important;
+                white-space: nowrap !important;
+            }
+            button[onclick="openYTUploadModal()"] svg {
+                width: 14px !important;
+                height: 14px !important;
+            }
+        }
+
+        /* ── FIX M4: Site filter bar — tighter ── */
+        @media (max-width: 767px) {
+            #clipsSiteFilterBar {
+                padding: 6px 12px !important;
+            }
+            #clipsSiteFilterBar .flex {
+                gap: 6px !important;
+            }
+            #clipsSiteFilterBar button {
+                font-size: 11px !important;
+                padding: 4px 10px !important;
+            }
+        }
+
+        /* ── FIX M5: Category buttons in horizontal sidebar strip ── */
+        @media (max-width: 767px) {
+            #categorySidebarNav button {
+                width: max-content !important;
+                min-width: max-content !important;
+                white-space: nowrap !important;
+                flex-shrink: 0 !important;
+                padding: 4px 10px !important; 
+                font-size: 11px !important; 
+                text-align: left !important;
+            }
+            #categorySidebarNav {
+                overflow-x: auto !important;
+                flex-wrap: nowrap !important;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 2px 0 !important; 
+            }
+            #categorySidebarNav::-webkit-scrollbar { display: none; }
+            #clipsSidebarInner > div:nth-child(2) {
+                min-width: 150px !important; 
+            }
+            #categorySidebarNav .flex.items-center.w-full.rounded-xl {
+                flex-wrap: nowrap !important;
+                width: max-content !important;
+                min-width: max-content !important;
+            }
+            #categorySidebarNav .flex.items-center.w-full.rounded-xl button:first-child {
+                flex: none !important;
+                width: max-content !important;
+            }
+        }
+
+        /* ── FIX M6: Clip thumbnails on Safari/iOS ── */
+        #ytClipsGrid .aspect-video {
+            background: #1a1a2e;
+            position: relative;
+        }
+        #ytClipsGrid .aspect-video::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            z-index: 0;
+            border-radius: inherit;
+        }
+        #ytClipsGrid video {
+            position: relative;
+            z-index: 1;
+        }
+        @media (max-width: 767px) {
+            #ytClipsGrid video {
+                pointer-events: none !important; 
+            }
+            #ytClipsGrid .aspect-video::after {
+                content: '' !important;
+                position: absolute !important;
+                inset: 0 !important;
+                z-index: 10 !important;
+                cursor: pointer !important;
+            }
+        }
+        /* ══════════════════════════════════════════════════════════
+           FINAL MOBILE SCROLL FIX — overrides all earlier rules
+           On phones: sidebar (Tags/Categories) scrolls off-screen
+           naturally; the page itself is the scroll container.
+           ══════════════════════════════════════════════════════════ */
+        @media (max-width: 767px) {
+            /* 1. Let clipsView grow to full content height — no viewport clipping */
+            #clipsView {
+                height: auto !important;
+                min-height: 100dvh !important;
+                max-height: none !important;
+                overflow: visible !important;
+                overflow-x: hidden !important;
+            }
+
+            /* 2. Sidebar is a normal flow element — scrolls away with the page */
+            #clipsSidebar {
+                position: static !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                z-index: auto !important;
+            }
+
+            /* 3. Main content area: normal flow, no inner scroll trap */
+            #clipsMainScroll {
+                overflow: visible !important;
+                overflow-x: hidden !important;
+                height: auto !important;
+                min-height: 0 !important;
+                flex: 1 1 auto !important;
+                -webkit-overflow-scrolling: auto !important;
+            }
+
+            /* 4. Search + Upload bar: NOT sticky — scrolls away too */
+            #clipsMainScroll .sticky,
+            #clipsMainScroll [class*="sticky"] {
+                position: static !important;
+            }
+        }
+    
+/* Preserve the complete source image rather than cropping it */
+#closeUpView #closeUpImageSlider { background: #111; }
+#closeUpView #closeUpImageSlider img,
+#closeUpView #closeUpMainImage {
+  object-fit: contain !important;
+  object-position: center center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
